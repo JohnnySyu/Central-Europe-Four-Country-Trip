@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中歐四國 15 天</title>
+<meta name="claude:search" content="捷克、奧地利、匈牙利、斯洛伐克 15 天旅行行程表。包含航班、每日行程與住宿、城際交通、每人預算，路線地圖，可新增、修改、刪除並自動寫回 JSON 的待辦清單（本機與 GitHub 各自獨立），匯率換算與旅遊須知。以湖畔小鎮插畫開場，也可稱為旅遊計畫或 itinerary。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b2528);--ink:light-dark(#12292c,#eaf3f1);--soft:light-dark(#4a6164,#a9c3c3);--line:light-dark(#cddcdb,#28494c);--lake:light-dark(#0f5c63,#0a4349);--sun:light-dark(#f7d98b,#4a3c17);--red:light-dark(#c23b22,#ff8a6d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,60px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+.lake{background:var(--lake);color:#fff}.sun{background:var(--sun)}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1;font-weight:900;margin:0 0 10px}
+h2{font-size:clamp(25px,3.5vw,34px);line-height:1.2;font-weight:900;margin:0 0 20px}
+h3{font-size:18px;margin:0 0 4px}p{margin:0 0 10px;max-width:42em}
+.scene{display:block;width:100%;height:clamp(220px,38vw,430px)}
+.route{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:18px 12px}
+.route li{border-top:4px solid #f7d98b;padding-top:8px}
+.route b{display:block;font-size:18px}.route span{font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 44px}
+.fly{display:flex;justify-content:space-between;gap:12px;margin:8px 0}
+.fly b{display:block;font-size:30px;line-height:1.15}.fly div:last-child{text-align:right}.mid{align-self:center;text-align:center;font-size:14px}
+.day{display:grid;grid-template-columns:92px 1fr 170px;gap:4px 22px;padding:15px 0;border-top:1px solid var(--line)}
+.day time{font-weight:900;font-size:21px;line-height:1.3}.day time small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.day p{margin:0}.go{color:var(--soft);font-size:15px}.note{color:var(--red);font-size:15px}
+.stay{font-size:15px}.stay b{display:block}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft)}
+.bar{display:grid;grid-template-columns:104px 1fr 130px;gap:12px;align-items:center;margin:9px 0;font-size:15px}
+.bar i{display:block;height:20px;background:var(--red)}.bar span:last-child{text-align:right}
+.big{font-size:clamp(36px,6vw,52px);font-weight:900;line-height:1.1}
+.item{display:grid;grid-template-columns:44px 1fr auto;gap:0 6px;padding:8px 0;border-top:1px solid var(--line)}.item input{width:22px;height:22px;margin:11px 0;accent-color:#c23b22}.item label{display:block;padding:8px 0 2px;cursor:pointer;overflow-wrap:anywhere}.item p{font-size:15px;color:var(--soft);margin:0;overflow-wrap:anywhere}.off label{text-decoration:line-through;opacity:.65}
+button,dialog input,dialog textarea,.conv input,.conv select{font:inherit;min-height:44px;border-radius:6px;border:1px solid var(--soft);background:var(--bg);color:var(--ink);padding:8px 14px}button{cursor:pointer}button.main{background:#0f5c63;border-color:#0f5c63;color:#fff;font-weight:700}.item button{border:0;padding:8px;color:var(--soft);text-decoration:underline;background:none}#env{display:inline-block;margin-left:12px;padding:3px 10px;border-radius:6px;background:var(--sun);font-size:15px;font-weight:700;vertical-align:middle}.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+dialog{width:min(520px,calc(100% - 32px));border:0;border-radius:10px;padding:24px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}dialog label{display:block;margin-bottom:14px;font-weight:700}dialog input,dialog textarea{display:block;width:100%;margin-top:4px;font-weight:400}
+.conv{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 8px}.conv input{width:130px}.conv output{font-size:26px;font-weight:900}.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 40px}.lake a{color:#f7d98b}.lake h3{font-size:20px;margin-bottom:8px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+ul.plain{margin:0;padding-left:1.2em}.plain li{margin-bottom:7px}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;background:#0f5c63;color:#fff;font-weight:700;text-decoration:none}.btn:hover{background:#0a4349}
+.map{display:block;width:100%;min-width:760px;background:light-dark(#e6ecea,#12353a)}.map path{stroke:light-dark(#fff,#0b2528);stroke-width:2}.nb{fill:light-dark(#e6ecea,#12353a)}.cz{fill:light-dark(#f7e3ab,#4a3f1d)}.at{fill:light-dark(#c4dfdd,#1d5358)}.sk{fill:light-dark(#f3cdbf,#5a3227)}.hu{fill:light-dark(#dcdcb4,#434a24)}
+.map text{font-size:19px;fill:var(--ink)}.map .city{font-size:22px;font-weight:900;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}.map .land{font-size:26px;opacity:.5;font-weight:700}
+.map .leg{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round}.map .bus{stroke-dasharray:2 11}.map .lead{fill:none;stroke:var(--ink);stroke-width:1.5}.pt{fill:var(--bg);stroke:var(--ink);stroke-width:4}.tag{fill:var(--bg);stroke:var(--line)}.num{fill:#c23b22}.map .n{fill:#fff;text-anchor:middle;font-weight:700;font-size:17px}.scroll{overflow-x:auto}
+@media(max-width:640px){.day{grid-template-columns:70px 1fr}.stay{grid-column:2}.stay b{display:inline}.bar{grid-template-columns:84px 1fr 112px;font-size:14px}
+.kv td:not(:first-child)::before{content:attr(data-l)"：";color:var(--soft)}thead{display:none}tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}td{display:block;border:0;padding:1px 0}td:first-child{font-weight:700}}
+@media print{.tools,.item button,.conv button,dialog{display:none!important}.scene{height:180px}.day,tr,.bar,label{break-inside:avoid}.lake,.sun,.bar i,.scene{print-color-adjust:exact;-webkit-print-color-adjust:exact}.band{padding-block:20px}}
+</style>
+</head>
+<body>
+<svg class="scene" viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice" role="img" aria-label="阿爾卑斯山下的湖畔小鎮插畫">
+<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#8cc9d6"/><stop offset="1" stop-color="#fbe6b4"/></linearGradient><linearGradient id="w" x2="0" y2="1"><stop stop-color="#3f97a0"/><stop offset="1" stop-color="#0f5c63"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 0h1200v430H0z"/><circle cx="905" cy="92" r="38" fill="#fff4cf"/>
+<path fill="#9cc3c9" d="M0 250 130 130 220 190 370 60 520 200 640 120 790 225 930 110 1080 200 1200 140V330H0z"/>
+<path fill="#fff" d="m370 60-62 54 30-6 24 18 26-20 36 8zM930 110l-48 37 28-4 20 14 24-16 34 8z"/>
+<path fill="#4d8b8c" d="M0 215Q120 170 250 262T520 285Q700 300 830 250T1200 205V335H0z"/>
+<path fill="#2b6b67" d="M0 270Q180 240 330 300T760 310Q980 300 1200 262V335H0z"/>
+<path fill="url(#w)" d="M0 325h1200v105H0z"/>
+<g id="town"><path fill="#fff6df" d="M400 268h62v60h-62zM470 252h56v76h-56zM622 258h60v70h-60zM690 272h70v56h-70zM330 280h62v48h-62zM768 282h58v46h-58z"/><path fill="#eec277" d="M442 268h20v60h-20zM508 252h18v76h-18zM662 258h20v70h-20zM738 272h22v56h-22zM372 280h20v48h-20z"/><path fill="#c23b22" d="m392 268 39-34 39 34zM464 252l34-36 34 36zM615 258l37-38 37 38zM683 272l42-32 42 32zM323 280l38-28 38 28zM761 282l36-28 36 28z"/><path fill="#fffaf0" d="M555 190h40v138h-40z"/><path fill="#dccfae" d="M580 190h15v138h-15z"/><path fill="#26494d" d="m550 190 25-122 25 122z"/><circle cx="572" cy="212" r="9" fill="#26494d"/><path fill="#26494d" d="M415 284h9v14h-9zM484 270h9v14h-9zM484 296h9v14h-9zM636 276h9v14h-9zM706 290h9v14h-9zM346 294h9v13h-9zM784 296h9v13h-9zM568 296h13v32h-13z"/></g>
+<path fill="#f7d98b" opacity=".45" d="M330 340h180v5H330zM548 338h54v66h-54zM630 344h190v5H630zM400 362h110v4H400zM640 368h120v4H640z"/>
+<path fill="#c23b22" d="M930 372h110l-16 20h-80z"/><path fill="#fff6df" d="M952 354h58v18h-58z"/>
+</svg>
+
+<header class="band lake"><div class="in">
+<h1>中歐四國 15 天</h1>
+<p>2027 年 3 月 25 日至 4 月 8 日，2 人同行。布拉格進、維也納出，共住 12 晚。</p>
+<ol class="route" id="route"></ol>
+</div></header>
+
+<section class="band sun"><div class="in">
+<h2>阿提哈德航空，每人 26,558 元</h2>
+<div class="two">
+<div><h3>去程　3/25（四）</h3><div class="fly"><div><b>18:30</b>台北 TPE</div><div class="mid">18 小時 45 分<br>阿布達比 AUH 轉機</div><div><b>06:15</b>布拉格 PRG<br>3/26（五）</div></div></div>
+<div><h3>回程　4/7（三）</h3><div class="fly"><div><b>11:55</b>維也納 VIE</div><div class="mid">16 小時 5 分<br>阿布達比 AUH 轉機</div><div><b>10:00</b>台北 TPE<br>4/8（四）</div></div></div>
+</div>
+<p style="margin:16px 0"><a class="btn" href="https://www.skyscanner.com.tw/transport/d/tpet/2027-03-25/prg/vie/2027-04-07/tpet?adultsv2=2&amp;cabinclass=economy&amp;childrenv2=&amp;ref=home" target="_blank" rel="noopener noreferrer">在 Skyscanner 查看這組機票</a></p>
+<p>皆為當地時間，票價以查詢當時為準。推估轉機停留去程約 4 小時、回程約 2–2.5 小時，請以訂票頁面為準。</p>
+</div></section>
+
+<main>
+<section class="band" id="map"><div class="in"><h2>路線地圖</h2>
+<div class="scroll" tabindex="0" aria-label="路線地圖，可左右滑動"><svg class="map" viewBox="0 0 1000 740" role="img" aria-label="中歐四國路線地圖，標示七段移動的方式、時間與距離"><path class="sk" d="M1040 306L1040 314L1040 323L1040 333L1040 345L1040 371L1040 383L1040 406L1040 439L1040 441L1040 452L1040 451L1040 444L1040 440L1040 436L1040 427L1040 421L1040 416L1040 410L1040 409L1040 418L1040 419L1040 416L1040 411L1040 410L1040 415L1040 421L1040 461L1040 476L1023 491L1016 494L1004 489L991 480L980 475L972 477L963 487L959 498L933 506L886 510L870 520L865 532L864 541L869 549L863 559L861 562L829 565L785 567L759 567L734 566L717 558L697 542L676 522L673 521L670 519L657 518L653 519L645 512L643 503L630 481L616 443L616 432L621 419L626 410L627 402L628 400L632 385L642 364L651 352L658 348L673 351L697 355L716 352L734 342L743 334L752 326L754 320L758 318L773 313L777 307L779 296L780 284L783 275L787 268L814 253L816 247L821 242L829 236L836 227L844 222L855 222L865 221L872 218L876 218L889 220L892 230L893 241L917 240L931 218L937 215L949 207L956 200L961 205L968 219L976 231L980 235L981 239L985 241L994 242L1000 245L1002 256L1002 266L999 273L997 279L1003 282L1012 279L1019 276L1037 284L1040 266L1040 257L1040 252L1040 247L1040 243L1040 242L1040 244L1040 242L1040 246L1040 254L1040 257L1040 252L1040 236L1040 234L1040 238L1040 244L1040 251L1040 260L1040 271L1040 278L1040 289L1040 304L1040 306Z"/><path class="nb" d="M570 780L558 780L544 780L542 780L536 780L533 780L535 780L532 780L515 780L510 780L502 780L493 780L482 780L473 780L463 780L454 780L450 780L448 780L457 780L459 780L458 780L456 780L452 780L429 780L406 780L416 780L417 780L408 780L407 780L408 780L413 780L414 780L401 780L384 780L364 780L356 780L350 780L342 780L334 780L323 780L318 780L316 780L313 780L308 780L304 780L294 780L286 780L275 780L259 780L249 780L236 780L234 780L229 780L222 780L187 780L182 780L190 780L201 780L208 780L217 780L221 780L215 780L201 780L193 780L183 780L181 780L187 780L185 780L173 780L170 780L169 780L170 780L178 780L187 780L189 780L178 780L170 780L165 780L161 780L159 780L156 780L159 780L169 780L180 780L190 780L195 780L198 780L204 780L216 780L228 780L240 780L251 780L273 780L293 780L299 780L304 780L310 780L314 780L316 780L327 780L338 780L344 780L349 780L355 780L363 780L370 780L398 780L428 780L442 780L453 780L470 778L471 778L496 780L498 780L499 779L498 760L506 751L514 747L539 749L543 754L543 764L546 776L550 779L552 780L557 780L568 780L570 780Z"/><path class="nb" d="M1040 780L1022 780L1011 780L1001 780L986 780L979 780L970 780L952 780L937 780L926 780L924 780L923 780L931 780L937 780L945 780L950 780L957 780L961 780L963 780L962 780L945 780L932 780L930 780L933 780L938 780L943 780L957 780L970 780L974 780L970 780L955 780L942 780L928 780L917 780L915 780L913 780L915 780L917 780L927 780L936 780L942 780L945 780L944 780L939 780L929 780L915 780L903 780L898 780L897 780L899 780L903 780L906 780L909 780L911 780L906 780L915 780L916 780L925 780L937 780L949 780L951 780L950 780L948 780L944 780L941 780L934 780L910 780L898 780L902 780L906 780L905 780L891 780L887 780L891 780L884 780L877 780L884 780L885 780L888 780L900 780L904 780L907 780L909 780L917 780L925 780L934 780L941 780L949 780L953 780L958 780L968 780L979 780L993 780L1009 780L1021 780L1040 780Z"/><path class="nb" d="M1040 780L1040 779L1040 769L1040 762L1040 744L1040 727L1040 719L1040 711L1040 703L1040 692L1040 659L1040 653L1040 647L1040 641L1040 619L1040 613L1040 606L1040 594L1040 581L1040 574L1040 573L1040 567L1040 566L1040 568L1040 567L1040 560L1040 535L1040 531L1040 527L1040 519L1040 510L1040 502L1040 503L1040 522L1040 521L1040 522L1040 524L1040 533L1040 532L1040 531L1040 539L1040 538L1040 532L1040 531L1040 534L1040 545L1040 568L1040 576L1040 575L1040 571L1040 556L1040 538L1040 534L1040 526L1040 522L1040 507L1040 497L1040 479L1040 474L1040 470L1040 468L1040 467L1040 469L1040 478L1040 489L1040 498L1040 510L1040 528L1040 552L1040 564L1040 576L1040 592L1040 609L1040 613L1040 625L1040 652L1040 663L1040 675L1040 686L1040 697L1040 711L1040 724L1040 761L1040 779L1040 780Z"/><path class="nb" d="M1040 -40L1040 -37L1040 -32L1040 -25L1040 -3L1040 14L1040 18L1040 28L1040 38L1040 44L1040 55L1040 74L1040 85L1040 106L1040 140L1040 155L1040 167L1040 199L1040 212L1040 223L1040 249L1040 261L1040 272L1040 282L1040 286L1040 293L1040 304L1040 307L1040 312L1040 316L1040 312L1040 305L1040 306L1040 304L1040 289L1040 278L1040 271L1040 260L1040 251L1040 244L1040 238L1040 234L1040 236L1040 252L1040 257L1040 254L1040 246L1040 242L1040 244L1040 242L1040 243L1040 247L1040 252L1040 257L1040 266L1037 284L1019 276L1012 279L1003 282L997 279L999 273L1002 266L1002 256L1000 245L994 242L985 241L981 239L980 235L976 231L968 219L961 205L956 200L949 207L937 215L931 218L917 240L893 241L892 230L889 220L876 218L875 212L872 197L844 168L840 156L842 152L840 144L834 140L811 134L806 137L801 134L792 127L779 122L777 118L772 114L769 113L768 116L763 120L749 126L744 123L738 119L732 109L724 100L716 97L712 92L711 89L727 81L731 74L729 60L726 59L720 63L707 67L695 69L688 69L654 44L631 37L618 35L616 37L622 51L633 68L632 73L620 80L613 83L604 89L597 97L591 100L586 100L581 95L566 70L548 51L546 47L540 45L532 41L529 35L533 29L539 23L549 20L552 17L553 12L557 5L556 3L549 -4L539 -11L510 -6L503 -2L498 -7L495 -14L487 -15L478 -22L466 -28L455 -30L431 -39L422 -39L417 -40L411 -40L406 -40L404 -40L386 -40L369 -40L368 -40L367 -40L356 -40L344 -40L345 -40L359 -40L365 -40L372 -40L363 -40L361 -40L357 -40L333 -40L332 -40L335 -40L333 -40L328 -40L320 -40L317 -40L327 -40L329 -40L333 -40L336 -40L337 -40L331 -40L329 -40L331 -40L327 -40L319 -40L313 -40L311 -40L313 -40L319 -40L305 -40L271 -40L255 -40L256 -40L263 -40L276 -40L286 -40L292 -40L293 -40L277 -40L274 -40L273 -40L272 -40L302 -40L314 -40L313 -40L311 -40L312 -40L311 -40L284 -40L266 -40L264 -40L265 -40L271 -40L288 -40L332 -40L408 -40L488 -40L507 -40L526 -40L533 -40L540 -40L551 -40L575 -40L619 -40L635 -40L668 -40L745 -40L777 -40L808 -40L836 -40L866 -40L871 -40L855 -40L832 -40L823 -40L843 -40L854 -40L876 -40L895 -40L951 -40L972 -40L977 -40L983 -40L1020 -40L1040 -40Z"/><path class="nb" d="M-40 780L-40 773L-40 747L-40 749L-40 751L-40 761L-40 765L-40 766L-40 765L-40 761L-40 748L-40 733L-40 725L-40 723L-40 720L-40 721L-40 723L-31 712L-4 703L0 705L0 708L-4 714L-9 723L-6 733L9 753L17 768L25 779L37 780L53 780L66 780L80 780L128 780L152 780L170 780L198 780L195 780L190 780L180 780L169 780L159 780L156 780L159 780L161 780L165 780L170 780L178 780L189 780L187 780L178 780L170 780L169 780L170 780L173 780L185 780L187 780L181 780L183 780L193 780L201 780L215 780L221 780L217 780L208 780L201 780L209 780L188 780L179 780L167 780L133 780L126 780L121 780L110 780L93 780L74 780L54 780L39 780L31 780L45 780L38 780L20 780L10 780L6 780L3 780L11 780L25 780L43 780L39 780L35 780L25 780L16 780L10 780L6 780L14 780L26 780L38 780L65 780L93 780L145 780L173 780L180 780L197 780L212 780L227 780L239 780L262 780L309 780L352 780L392 780L423 780L497 780L510 780L524 780L526 780L522 780L506 780L490 780L488 780L503 780L574 780L647 780L670 780L696 780L760 780L770 780L809 780L826 780L830 780L821 780L818 780L811 780L794 780L776 780L748 780L696 780L686 780L667 780L662 780L658 780L638 780L624 780L608 780L590 780L572 780L571 780L581 780L610 780L633 780L648 780L650 780L657 780L647 780L627 780L601 780L583 780L575 780L577 780L573 780L539 780L521 780L516 780L509 780L465 780L455 780L462 780L478 780L489 780L485 780L492 780L498 780L510 780L528 780L529 780L516 780L511 780L504 780L482 780L470 780L461 780L447 780L421 780L409 780L363 780L360 780L368 780L363 780L357 780L349 780L339 780L318 780L311 780L298 780L288 780L283 780L298 780L294 780L278 780L257 780L251 780L247 780L244 780L219 780L202 780L194 780L179 780L153 780L138 780L130 780L117 780L111 780L109 780L86 780L57 780L1 780L-16 780L-40 780Z"/><path class="hu" d="M1040 439L1040 437L1040 439L1040 448L1040 455L1040 463L1040 469L1040 471L1040 479L1040 493L1040 499L1040 498L1040 501L1040 508L1040 514L1040 520L1040 528L1040 531L1040 535L1040 560L1040 567L1040 568L1040 566L1040 567L1040 573L1040 574L1040 581L1040 594L1040 606L1040 613L1040 619L1040 641L1040 647L1040 653L1040 659L1040 692L1040 703L1040 711L1040 719L1040 727L1040 744L1040 762L1040 769L1040 779L1040 780L1021 780L1009 780L993 780L979 780L968 780L958 780L953 780L949 780L941 780L934 780L925 780L917 780L909 780L907 780L904 780L900 780L888 780L885 780L876 780L861 780L853 780L840 780L836 780L823 780L813 780L804 780L801 780L761 780L740 780L727 780L718 780L714 780L704 780L687 780L675 780L666 780L653 780L638 780L626 780L617 780L600 780L577 780L570 780L568 780L557 780L552 780L550 779L546 776L543 764L543 754L539 749L514 747L535 726L545 719L558 720L562 719L562 716L564 708L566 702L567 695L565 692L560 691L557 675L560 669L562 665L559 647L560 640L570 639L577 635L584 631L586 625L591 613L586 598L559 589L557 585L563 581L571 575L574 570L580 570L587 572L600 583L605 584L610 581L616 581L630 581L642 578L639 567L639 559L638 552L639 545L644 540L645 527L653 519L657 518L670 519L673 521L676 522L697 542L717 558L734 566L759 567L785 567L829 565L861 562L863 559L869 549L864 541L865 532L870 520L886 510L933 506L959 498L963 487L972 477L980 475L991 480L1004 489L1016 494L1023 491L1040 476L1040 461L1040 421L1040 415L1040 410L1040 411L1040 416L1040 419L1040 418L1040 409L1040 410L1040 416L1040 421L1040 427L1040 436L1040 440L1040 444L1040 451L1040 452L1040 441L1040 439Z"/><path class="nb" d="M-40 615L-40 600L-40 586L-40 589L-40 587L-40 579L-40 577L-40 578L-40 581L-40 580L-40 567L-40 565L-40 567L-40 574L-40 582L-40 587L-40 590L-40 588L-40 590L-40 592L-40 595L-40 598L-40 601L-40 602L-40 599L-40 605L-40 607L-40 606L-40 601L-40 599L-40 585L-40 565L-40 539L-40 519L-40 507L-40 489L-40 464L-40 438L-40 411L-40 393L-40 380L-40 345L-40 343L-40 325L-40 323L-40 318L-40 311L-40 308L-40 303L-40 290L-40 289L-40 294L-40 297L-40 294L-40 295L-40 298L-40 295L-40 284L-40 281L-40 278L-40 280L-40 285L-40 289L-40 288L-40 262L-40 256L-40 251L-40 241L-40 232L-40 228L-40 230L-40 217L-40 200L-40 191L-40 184L-40 178L-40 169L-40 160L-40 159L-40 152L-40 145L-40 137L-40 125L-40 113L-40 101L-40 96L-40 92L-40 74L-40 57L-40 40L-40 30L-40 23L-40 20L-40 16L-40 11L-40 1L-40 -8L-40 -16L-40 -26L-40 -30L-40 -40L-12 -40L-4 -40L13 -40L24 -40L50 -40L76 -40L92 -40L110 -40L125 -40L165 -40L201 -40L214 -40L220 -40L231 -40L241 -40L271 -40L272 -40L273 -40L274 -40L277 -40L293 -40L292 -40L286 -40L276 -40L263 -40L256 -40L255 -40L271 -40L305 -40L319 -40L313 -40L311 -40L313 -40L319 -40L327 -40L331 -40L329 -40L331 -40L337 -40L336 -40L333 -40L329 -40L327 -40L317 -40L320 -40L328 -40L333 -40L335 -40L332 -40L333 -40L357 -40L361 -40L363 -40L372 -40L365 -40L359 -40L345 -40L344 -40L343 -40L339 -40L333 -40L324 -40L319 -40L320 -40L316 -40L312 -40L310 -40L304 -40L286 -40L280 -40L275 -40L271 -40L274 -40L277 -40L287 -40L286 -40L264 -40L250 -40L237 -40L224 -32L198 -23L179 -21L175 -19L168 -3L163 0L159 -2L155 -4L150 -2L146 3L141 5L137 5L130 18L108 22L105 29L101 37L98 39L88 35L74 34L67 38L57 41L46 41L34 50L21 65L14 79L10 84L4 71L-3 62L-9 58L-13 58L-14 60L-14 66L-10 77L-3 85L-3 90L1 100L10 111L25 120L34 129L41 141L41 144L39 149L36 154L33 160L25 172L27 177L34 184L40 192L47 205L57 228L64 237L73 247L81 254L94 254L109 268L124 288L136 298L144 300L150 308L156 318L159 325L164 329L178 328L196 345L207 357L213 367L212 370L211 383L211 396L209 402L201 411L197 414L195 415L170 403L168 406L166 407L160 441L155 448L148 454L134 460L124 462L116 465L92 479L81 488L74 499L74 505L86 523L100 542L100 558L93 571L92 576L96 577L104 578L110 580L113 589L112 604L110 618L108 624L102 625L90 619L81 611L77 607L77 602L79 599L75 592L64 586L52 589L43 593L37 593L31 587L22 582L9 579L1 576L-1 578L0 591L-2 596L-40 603L-40 610L-40 619L-40 623L-40 628L-40 635L-40 637L-40 635L-40 638L-40 641L-40 640L-40 635L-40 626L-40 620L-40 616L-40 615L-40 610L-40 612L-40 610L-40 612L-40 636L-40 647L-40 657L-40 663L-40 664L-40 657L-40 647L-40 645L-40 644L-40 641L-40 634L-40 630L-40 625L-40 619L-40 610L-40 605L-40 610L-40 615L-40 613L-40 615Z"/><path class="cz" d="M876 218L872 218L865 221L855 222L844 222L836 227L829 236L821 242L816 247L814 253L787 268L783 275L780 284L779 296L777 307L773 313L758 318L754 320L752 326L743 334L734 342L716 352L697 355L673 351L658 348L651 352L642 364L632 385L628 400L624 396L618 379L611 377L602 376L596 373L581 364L573 361L565 360L556 366L550 372L531 372L509 369L478 347L471 347L462 348L449 343L423 328L410 325L403 327L396 330L391 331L388 326L379 320L369 320L366 323L363 355L360 366L346 365L342 370L331 386L329 400L311 397L302 395L294 397L286 405L263 404L244 400L236 382L227 374L217 368L213 367L207 357L196 345L178 328L164 329L159 325L156 318L150 308L144 300L136 298L124 288L109 268L94 254L81 254L73 247L64 237L57 228L47 205L40 192L34 184L27 177L25 172L33 160L36 154L39 149L41 144L41 141L34 129L25 120L10 111L1 100L-3 90L-3 85L-10 77L-14 66L-14 60L-13 58L-9 58L-3 62L4 71L10 84L14 79L21 65L34 50L46 41L57 41L67 38L74 34L88 35L98 39L101 37L105 29L108 22L130 18L137 5L141 5L146 3L150 -2L155 -4L159 -2L163 0L168 -3L175 -19L179 -21L198 -23L224 -32L237 -40L250 -40L264 -40L286 -40L287 -40L277 -40L274 -40L271 -40L275 -40L280 -40L286 -40L304 -40L310 -40L312 -40L316 -40L320 -40L319 -40L324 -40L333 -40L339 -40L343 -40L344 -40L356 -40L367 -40L368 -40L369 -40L386 -40L404 -40L406 -40L411 -40L417 -40L422 -39L431 -39L455 -30L466 -28L478 -22L487 -15L495 -14L498 -7L503 -2L510 -6L539 -11L549 -4L556 3L557 5L553 12L552 17L549 20L539 23L533 29L529 35L532 41L540 45L546 47L548 51L566 70L581 95L586 100L591 100L597 97L604 89L613 83L620 80L632 73L633 68L622 51L616 37L618 35L631 37L654 44L688 69L695 69L707 67L720 63L726 59L729 60L731 74L727 81L711 89L712 92L716 97L724 100L732 109L738 119L744 123L749 126L763 120L768 116L769 113L772 114L777 118L779 122L792 127L801 134L806 137L811 134L834 140L840 144L842 152L840 156L844 168L872 197L875 212L876 218Z"/><path class="nb" d="M182 780L187 780L222 780L229 780L234 780L236 780L249 780L259 780L275 780L286 780L294 780L304 780L308 780L313 780L316 780L318 780L323 780L334 780L342 780L350 780L356 780L364 780L384 780L401 780L414 780L413 780L408 780L407 780L408 780L417 780L416 780L406 780L429 780L452 780L456 780L458 780L459 780L457 780L448 780L450 780L454 780L463 780L473 780L482 780L493 780L502 780L510 780L515 780L532 780L535 780L533 780L536 780L542 780L544 780L558 780L570 780L577 780L600 780L617 780L626 780L638 780L653 780L666 780L675 780L687 780L704 780L714 780L718 780L727 780L740 780L761 780L801 780L804 780L813 780L823 780L836 780L840 780L853 780L861 780L876 780L885 780L884 780L877 780L884 780L891 780L887 780L891 780L905 780L906 780L902 780L898 780L910 780L934 780L941 780L944 780L948 780L950 780L951 780L949 780L937 780L925 780L916 780L915 780L906 780L911 780L909 780L906 780L903 780L899 780L897 780L898 780L890 780L876 780L869 780L864 780L853 780L830 780L821 780L813 780L803 780L794 780L784 780L765 780L759 780L749 780L741 780L725 780L720 780L706 780L700 780L696 780L677 780L668 780L661 780L650 780L623 780L606 780L572 780L562 780L550 780L540 780L532 780L523 780L505 780L497 780L487 780L478 780L474 780L470 780L467 780L486 780L508 780L515 780L519 780L524 780L530 780L541 780L552 780L564 780L580 780L592 780L596 780L620 780L645 780L667 780L670 780L672 780L687 780L716 780L719 780L720 780L718 780L711 780L705 780L677 780L651 780L621 780L581 780L553 780L537 780L519 780L508 780L500 780L494 780L495 780L494 780L478 780L456 780L436 780L394 780L386 780L394 780L400 780L407 780L418 780L432 780L420 780L405 780L367 780L356 780L354 780L357 780L351 780L321 780L310 780L289 780L279 780L273 780L269 780L250 780L243 780L233 780L225 780L219 780L204 780L188 780L187 780L185 780L174 780L182 780Z"/><path class="at" d="M-40 666L-40 642L-40 627L-40 618L-40 615L-40 613L-40 615L-40 610L-40 605L-40 610L-40 619L-40 625L-40 630L-40 634L-40 641L-40 644L-40 645L-40 647L-40 657L-40 664L-40 663L-40 657L-40 647L-40 636L-40 612L-40 610L-40 612L-40 610L-40 615L-40 616L-40 620L-40 626L-40 635L-40 640L-40 641L-40 638L-40 635L-40 637L-40 635L-40 628L-40 623L-40 619L-40 610L-40 603L-2 596L0 591L-1 578L1 576L9 579L22 582L31 587L37 593L43 593L52 589L64 586L75 592L79 599L77 602L77 607L81 611L90 619L102 625L108 624L110 618L112 604L113 589L110 580L104 578L96 577L92 576L93 571L100 558L100 542L86 523L74 505L74 499L81 488L92 479L116 465L124 462L134 460L148 454L155 448L160 441L166 407L168 406L170 403L195 415L197 414L201 411L209 402L211 396L211 383L212 370L213 367L217 368L227 374L236 382L244 400L263 404L286 405L294 397L302 395L311 397L329 400L331 386L342 370L346 365L360 366L363 355L366 323L369 320L379 320L388 326L391 331L396 330L403 327L410 325L423 328L449 343L462 348L471 347L478 347L509 369L531 372L550 372L556 366L565 360L573 361L581 364L596 373L602 376L611 377L618 379L624 396L628 400L627 402L626 410L621 419L616 432L616 443L630 481L643 503L645 512L653 519L645 527L644 540L639 545L638 552L639 559L639 567L642 578L630 581L616 581L610 581L605 584L600 583L587 572L580 570L574 570L571 575L563 581L557 585L559 589L586 598L591 613L586 625L584 631L577 635L570 639L560 640L559 647L562 665L560 669L557 675L560 691L565 692L567 695L566 702L564 708L562 716L562 719L558 720L545 719L535 726L514 747L506 751L498 760L499 779L498 780L496 780L471 778L470 778L453 780L442 780L428 780L398 780L370 780L363 780L355 780L349 780L344 780L338 780L327 780L316 780L314 780L310 780L304 780L299 780L293 780L273 780L251 780L240 780L228 780L216 780L204 780L198 780L170 780L152 780L128 780L80 780L66 780L53 780L37 780L25 779L17 768L9 753L-6 733L-9 723L-4 714L0 708L0 705L-4 703L-31 712L-40 723L-40 721L-40 720L-40 723L-40 725L-40 733L-40 748L-40 761L-40 765L-40 766L-40 765L-40 761L-40 751L-40 749L-40 747L-40 740L-40 727L-40 723L-40 748L-40 750L-40 743L-40 733L-40 725L-40 718L-40 712L-40 709L-40 705L-40 699L-40 694L-40 689L-40 683L-40 677L-40 673L-40 669L-40 666Z"/>
+<text class="land" x="440" y="190">捷克</text><text class="land" x="390" y="560">奧地利</text><text class="land" x="830" y="365">斯洛伐克</text><text class="land" x="780" y="720">匈牙利</text>
+<path class="lead" d="M189 594L235 632"/><path class="lead" d="M600 414L600 484"/><path class="lead" d="M158 571L172 480"/>
+<path class="leg bus" d="M293 104Q255 230 279 358"/><path class="leg bus" d="M279 358Q265 480 187 578"/><path class="leg rail" d="M187 578L191 608"/><path class="leg bus" d="M187 578L111 560"/><path class="leg rail" d="M111 560C250 740 640 740 903 620"/><path class="leg rail" d="M903 620Q740 520 550 478"/><path class="leg rail" d="M550 478L648 491"/>
+<circle class="pt" cx="293" cy="104" r="8"/><text class="city" text-anchor="start" x="307" y="96">布拉格</text><circle class="pt" cx="279" cy="358" r="8"/><text class="city" text-anchor="start" x="295" y="356">庫倫洛夫</text><circle class="pt" cx="187" cy="578" r="8"/><text class="city" text-anchor="start" x="201" y="572">巴德伊舍</text><circle class="pt" cx="191" cy="608" r="8"/><text class="city" text-anchor="end" x="179" y="628">哈修塔特</text><circle class="pt" cx="111" cy="560" r="8"/><text class="city" text-anchor="middle" x="105" y="544">薩爾斯堡</text><circle class="pt" cx="550" cy="478" r="8"/><text class="city" text-anchor="middle" x="544" y="462">維也納</text><circle class="pt" cx="648" cy="491" r="8"/><text class="city" text-anchor="start" x="662" y="499">布拉提斯拉瓦</text><circle class="pt" cx="903" cy="620" r="8"/><text class="city" text-anchor="middle" x="903" y="654">布達佩斯</text>
+<g transform="translate(20 205)"><rect class="tag" width="222" height="54" rx="6"/><circle class="num" cx="22" cy="27" r="14"/><text class="n" x="22" y="33">1</text><text x="44" y="23">巴士・約 3 小時</text><text x="44" y="45">約 180 公里</text></g><g transform="translate(262 440)"><rect class="tag" width="232" height="54" rx="6"/><circle class="num" cx="22" cy="27" r="14"/><text class="n" x="22" y="33">2</text><text x="44" y="23">接駁車・3–4 小時</text><text x="44" y="45">約 180 公里</text></g><g transform="translate(228 614)"><rect class="tag" width="256" height="54" rx="6"/><circle class="num" cx="22" cy="27" r="14"/><text class="n" x="22" y="33">3</text><text x="44" y="23">火車＋渡輪・約 45 分</text><text x="44" y="45">約 20 公里</text></g><g transform="translate(8 426)"><rect class="tag" width="222" height="54" rx="6"/><circle class="num" cx="22" cy="27" r="14"/><text class="n" x="22" y="33">4</text><text x="44" y="23">巴士・約 1.5 小時</text><text x="44" y="45">約 55 公里</text></g><g transform="translate(500 655)"><rect class="tag" width="226" height="54" rx="6"/><circle class="num" cx="22" cy="27" r="14"/><text class="n" x="22" y="33">5</text><text x="44" y="23">火車・5–5.5 小時</text><text x="44" y="45">約 550 公里</text></g><g transform="translate(745 515)"><rect class="tag" width="240" height="54" rx="6"/><circle class="num" cx="22" cy="27" r="14"/><text class="n" x="22" y="33">6</text><text x="44" y="23">火車・約 2 時 40 分</text><text x="44" y="45">約 250 公里</text></g><g transform="translate(540 360)"><rect class="tag" width="246" height="54" rx="6"/><circle class="num" cx="22" cy="27" r="14"/><text class="n" x="22" y="33">7</text><text x="44" y="23">火車・單程約 1 小時</text><text x="44" y="45">約 65 公里</text></g>
+</svg></div>
+<p style="margin-top:12px">實線是火車，虛線是巴士或接駁車。城市位置與國界依實際座標，路線為示意；距離是約略的行駛里程。手機可左右滑動。</p>
+</div></section>
+
+<section class="band"><div class="in"><h2>每日行程</h2><div id="days"></div></div></section>
+
+<section class="band"><div class="in"><h2>城市之間怎麼移動</h2>
+<table><thead><tr><th>路線</th><th>方式</th><th>時間</th><th>距離</th><th>每人概估（台幣）</th><th>訂票</th></tr></thead><tbody id="move"></tbody></table>
+</div></section>
+
+<section class="band sun"><div class="in"><h2>每人預算抓 10 萬元</h2>
+<div class="two"><div><div class="big">8.9–11.5 萬</div><p>兩人約 20 萬，不含購物。除機票外都是概估，匯率以 1 歐元約 37 台幣計。</p></div><div id="bars"></div></div>
+</div></section>
+
+<section class="band" id="checklist"><div class="in"><h2>待辦與確認清單<span id="env"></span></h2>
+<div class="tools"><button class="main" id="add">新增項目</button><button id="undo" hidden>復原上一步</button><button id="hide" aria-pressed="false">隱藏已完成</button><button id="setup">連線設定</button><button id="retry" hidden>重新寫入</button></div>
+<p id="msg" role="status">正在讀取 europe-trip-2027.json…</p>
+<div class="two" id="lists"></div>
+</div></section>
+<dialog id="dlg" aria-labelledby="dt"><form id="form"><h2 id="dt">新增項目</h2>
+<label>項目<input id="f-title" required maxlength="200"></label>
+<label>分類<input id="f-category" list="cats" required maxlength="50"><datalist id="cats"></datalist></label>
+<label>備註<textarea id="f-note" rows="2" maxlength="1000"></textarea></label>
+<label>期限<input id="f-due" type="date"></label>
+<label>連結<input id="f-url" type="url" placeholder="https://"></label>
+<div class="tools"><button class="main">儲存</button><button type="button" id="cancel">取消</button></div></form></dialog>
+
+<dialog id="cdlg" aria-labelledby="ct"><form id="cform"><h2 id="ct">連線到 GitHub</h2>
+<p>設定一次，之後每次變更都會自動寫回 JSON。</p>
+<p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">建立 fine-grained token</a>：只選這個 repo，權限 Contents 設為 Read and write，並設定到期日。</p>
+<label>Repo<input id="g-repo" required pattern="[^\/\s]+\/[^\/\s]+" placeholder="帳號/repo 名稱"></label>
+<label>分支（留空用預設分支）<input id="g-branch"></label>
+<label>JSON 路徑<input id="g-path" required></label>
+<label>Token<input id="g-token" type="password" required autocomplete="off"></label>
+<p>Token 只存在這個瀏覽器，不會寫進網頁或 JSON。請勿在共用電腦設定。</p>
+<p id="cmsg" role="alert"></p>
+<div class="tools"><button class="main">連線</button><button type="button" id="ccancel">取消</button><button type="button" id="cut">清除連線</button></div></form></dialog>
+
+<section class="band sun" id="money"><div class="in"><h2>匯率換算</h2>
+<div class="conv"><input id="amt" type="number" min="0" step="any" value="100" aria-label="金額"><select id="cur" aria-label="幣別"><option value="EUR">歐元 EUR</option><option value="CZK">捷克克朗 CZK</option><option value="HUF">匈牙利福林 HUF</option><option value="AED">阿聯迪拉姆 AED</option></select><output id="twd" for="amt cur"></output><button id="rate">更新匯率</button></div>
+<p id="rmsg"></p>
+</div></section>
+
+<section class="band"><div class="in"><h2>各國電壓、貨幣與緊急電話</h2>
+<table class="kv"><thead><tr><th>國家</th><th>電壓</th><th>插座</th><th>貨幣</th><th>參考匯率</th><th>警察／救護</th></tr></thead><tbody id="facts"></tbody></table>
+<p style="margin-top:14px">歐盟四國的通用緊急電話都是 <b>112</b>。台灣是 110V／60Hz、扁插頭，到歐洲要用<b>雙圓腳轉接頭</b>。充電器標示 100–240V 就能直接用；只支援 110V 的吹風機、電棒捲不要帶。</p>
+</div></section>
+</main>
+
+<footer class="band lake" id="tips"><div class="in"><h2>旅遊注意事項</h2><div class="tips"><section><h3>入境與證件</h3><ul class="plain"><li>台灣護照免簽，申根區任 180 天內最多停留 90 天。</li><li>在布拉格入境申根區，EES 系統會採集指紋和臉部影像，預留排隊時間。</li><li>ETIAS 據報導預計 2027 年第二季啟用，日期未定；<a href="https://travel-europe.europa.eu/etias">查官方公告</a>。</li><li>跨國移動和布拉提斯拉瓦一日遊都要帶護照正本。</li></ul></section>
+<section><h3>時差與天氣</h3><ul class="plain"><li>3/27 以前（含）比台灣慢 7 小時，3/28 起慢 6 小時。</li><li>約 3–15°C：防風防水外套、洋蔥式穿搭、好走的鞋、泳衣。</li></ul></section>
+<section><h3>付款與換錢</h3><ul class="plain"><li>多數地方可刷卡，每種貨幣備少量現金付廁所、市集和小店。</li><li>刷卡或提款時選<b>當地貨幣</b>，不要選台幣結算。</li><li>優先用銀行 ATM；避開街頭換匯和手續費高的獨立 ATM。</li></ul></section>
+<section><h3>小費與用餐</h3><ul class="plain"><li>服務滿意約給 5–10%；先看帳單是否已含服務費，布達佩斯很常見。</li><li>餐廳的水和麵包可能另外收費。</li><li>四國自來水一般可生飲。</li></ul></section>
+<section><h3>購物與退稅</h3><ul class="plain"><li>奧地利商店週日多半休息，採買排在 4/5（一）。</li><li>同店單次最低消費：奧地利約 75.01 歐元、匈牙利 2026 年為 68,000 福林；捷克和斯洛伐克請問店家。</li><li>向店家索取退稅單。離開歐盟前在維也納機場辦理，商品保持未使用，並在託運前先問海關流程。</li></ul></section>
+<section><h3>交通與安全</h3><ul class="plain"><li>紙本票上車或進站前先打印時間，沒打票會罰款。</li><li>布拉格、布達佩斯和維也納的車站、電車、市集要防扒手。</li><li>叫車用 App，避免路邊攬客的計程車。</li><li>薩爾斯堡入住時，詢問過夜旅客的免費大眾運輸票。</li></ul></section>
+<section><h3>飛機與轉機</h3><ul class="plain"><li>阿提哈德規定每人限帶 1 個 100Wh 以下行動電源，放手提行李，機上不可使用或充電。</li><li>在阿布達比轉機，液體重新安檢時可能受限，免稅酒類先問清楚。</li></ul></section>
+<section><h3>海關限制</h3><ul class="plain"><li>入境歐盟不可攜帶肉類和乳製品，含肉泡麵、肉鬆也不行。</li><li>回台不可攜帶肉品，火腿、香腸和薩拉米都會重罰。</li></ul></section>
+<section><h3>急難救助</h3><ul class="plain"><li>外交部緊急聯絡中心：+886-800-085-095（24 小時）。</li><li>駐奧地利代表處急難電話：+43-664-345-0455。</li><li>其他三國請出發前到<a href="https://www.boca.gov.tw/">領事事務局網站</a>查詢並抄下。</li><li>護照影本、保單和信用卡掛失電話另外存一份。</li></ul></section>
+<section><h3>好用 App</h3><ul class="plain"><li>ÖBB：奧地利與跨國火車。</li><li>PID Lítačka：布拉格；BudapestGO：布達佩斯；WienMobil：維也納。</li></ul></section></div>
+<p style="margin-top:28px">資料整理於 2026/12/24，規定可能變動，出發前請再確認。</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+$('route').innerHTML=[['布拉格','捷克','3 晚'],['庫倫洛夫','捷克','1 晚'],['巴德伊舍','奧地利','1 晚，遊哈修塔特'],['薩爾斯堡','奧地利','2 晚'],['布達佩斯','匈牙利','2 晚'],['維也納','奧地利','3 晚'],['布拉提斯拉瓦','斯洛伐克','當天來回']].map(r=>`<li><b>${r[0]}</b><span>${r[1]}<br>${r[2]}</span></li>`).join('');
+$('days').innerHTML=[
+['3/25','四','台北出發','15:30 前到桃園機場','','機上',''],
+['3/26','五','布拉格：老城廣場、天文鐘、復活節市集','機場巴士進市區，先到飯店寄放行李','','布拉格','捷克'],
+['3/27','六','布拉格城堡、小城區、查理大橋','22 號電車、步行','聖維特大教堂可能因復活節限制參觀','布拉格','捷克'],
+['3/28','日','猶太區、高堡','地鐵、步行','復活節；凌晨進入夏令時間，少一小時','布拉格','捷克'],
+['3/29','一','庫倫洛夫老城、城堡外觀','巴士約 3 小時','捷克連假，大型商店休息、巴士易滿','庫倫洛夫','捷克'],
+['3/30','二','下午遊哈修塔特：湖畔老街、市集廣場、人骨室','08:30 接駁車到巴德伊舍放行李，再搭火車和渡輪','先查末班渡輪；若下雨，與隔天對調','巴德伊舍','奧地利'],
+['3/31','三','哈修塔特鹽礦與天空步道；沒開就逛皇帝別墅、Zauner 甜點店','傍晚搭 150 號巴士到薩爾斯堡，約 1.5 小時','','薩爾斯堡','奧地利'],
+['4/1','四','薩爾斯堡要塞、米拉貝爾花園、老城','步行','','薩爾斯堡','奧地利'],
+['4/2','五','前往布達佩斯，晚上搭多瑙河遊船','直達火車 5–5.5 小時','','布達佩斯','匈牙利'],
+['4/3','六','國會大廈、中央市場、漁人堡，晚上泡塞切尼溫泉','地鐵、電車','','布達佩斯','匈牙利'],
+['4/4','日','前往維也納，下午逛聖史蒂芬大教堂與老城','火車約 2 小時 40 分','','維也納','奧地利'],
+['4/5','一','熊布朗宮、美景宮，採買並整理行李','地鐵 U4、電車','','維也納','奧地利'],
+['4/6','二','布拉提斯拉瓦：德文城堡、老城、藍色教堂、城堡','火車單程約 1 小時','','維也納','奧地利'],
+['4/7','三','維也納出發','08:00 前去機場，火車約 15 分','','機上',''],
+['4/8','四','10:00 抵達台北','','','','']
+].map(d=>`<article class="day"><time>${d[0]}<small>週${d[1]}</small></time><div><h3>${d[2]}</h3>${d[3]?`<p class="go">${d[3]}</p>`:''}${d[4]?`<p class="note">${d[4]}</p>`:''}</div><div class="stay">${d[5]?`<b>${d[6]?'住 ':''}${d[5]}</b> ${d[6]}`:''}</div></article>`).join('');
+$('move').innerHTML=[
+['3/26 機場 → 布拉格市區','機場快線巴士，或公車轉地鐵','40–50 分','約 17 公里','50–120','現場買'],
+['3/29 布拉格 → 庫倫洛夫（地圖 1）','RegioJet 或 FlixBus 巴士','約 3 小時','約 180 公里','300–500','先訂'],
+['3/30 庫倫洛夫 → 巴德伊舍（地圖 2）','接駁車','3–4 小時','約 180 公里','1,500–2,500','先訂'],
+['3/30–31 巴德伊舍 ↔ 哈修塔特（地圖 3）','火車＋渡輪','單程約 45 分','單程約 20 公里','以官網為準','當天買'],
+['3/31 巴德伊舍 → 薩爾斯堡（地圖 4）','150 號巴士','約 1.5 小時','約 55 公里','以官網為準','當天買'],
+['4/2 薩爾斯堡 → 布達佩斯（地圖 5）','ÖBB Railjet 直達','5–5.5 小時','約 550 公里','1,100–2,500','早鳥票'],
+['4/4 布達佩斯 → 維也納（地圖 6）','Railjet 直達','約 2 小時 40 分','約 250 公里','500–1,300','早鳥票'],
+['4/6 維也納 ↔ 布拉提斯拉瓦（地圖 7）','區域火車，當日來回票','單程約 1 小時','單程約 65 公里','來回 400–750','當天買'],
+['4/7 維也納 → 機場','Railjet','約 15 分','約 20 公里','約 170','當天買']
+].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+$('bars').innerHTML=[['機票',26.6,26.6],['住宿 12 晚',24,33],['餐飲',20,27],['門票體驗',9,12.5],['當地交通',6.2,11],['保險雜支',3,5]].map(b=>`<div class="bar"><span>${b[0]}</span><i style="width:${b[2]/33*100}%"></i><span>${b[1]===b[2]?b[1]:b[1]+'–'+b[2]} 千元</span></div>`).join('');
+
+/* 待辦清單 CRUD */
+const DEF={"version":1,"trip":"中歐四國 15 天","items":[{"id":"b-air","category":"訂購順序","title":"訂機票","note":"先看託運行李、改退票規定與轉機時間","due":"","url":"https://www.skyscanner.com.tw/transport/d/tpet/2027-03-25/prg/vie/2027-04-07/tpet?adultsv2=2&cabinclass=economy&childrenv2=&ref=home","done":false},{"id":"b-prg","category":"訂購順序","title":"布拉格住宿","note":"3/26–3/29，共 3 晚","due":"","url":"","done":false},{"id":"b-ischl","category":"訂購順序","title":"巴德伊舍住宿","note":"3/30–3/31，火車站步行 10 分鐘內","due":"","url":"","done":false},{"id":"b-vie","category":"訂購順序","title":"維也納住宿","note":"4/4–4/7，中央車站附近","due":"","url":"","done":false},{"id":"b-rest","category":"訂購順序","title":"其餘三地住宿","note":"庫倫洛夫 3/29–3/30、薩爾斯堡 3/31–4/2、布達佩斯 4/2–4/4","due":"","url":"","done":false},{"id":"b-shuttle","category":"訂購順序","title":"3/30 接駁車","note":"確認能在巴德伊舍下車","due":"","url":"","done":false},{"id":"b-train","category":"訂購順序","title":"兩段火車早鳥票","note":"4/2 薩爾斯堡到布達佩斯、4/4 布達佩斯到維也納","due":"","url":"","done":false},{"id":"b-bus","category":"訂購順序","title":"3/29 布拉格到庫倫洛夫巴士","note":"連假易滿","due":"","url":"","done":false},{"id":"b-tix","category":"訂購順序","title":"門票","note":"匈牙利國會大廈、熊布朗宮","due":"","url":"","done":false},{"id":"c-salt","category":"出發前確認","title":"哈修塔特鹽礦與纜車 3/31 是否開放","note":"","due":"","url":"","done":false},{"id":"c-villa","category":"出發前確認","title":"皇帝別墅 3/31 是否開放","note":"","due":"","url":"","done":false},{"id":"c-ferry","category":"出發前確認","title":"哈修塔特末班渡輪時間","note":"","due":"","url":"","done":false},{"id":"c-vitus","category":"出發前確認","title":"聖維特大教堂 3/27 參觀限制","note":"","due":"","url":"","done":false},{"id":"c-etias","category":"出發前確認","title":"ETIAS 是否已上路","note":"據報導預計 2027 年第二季啟用，日期未定","due":"","url":"https://travel-europe.europa.eu/etias","done":false},{"id":"c-pass","category":"出發前確認","title":"護照效期至少 6 個月","note":"","due":"","url":"","done":false},{"id":"c-air","category":"出發前確認","title":"中東航線與領空最新狀況","note":"","due":"","url":"","done":false},{"id":"c-ins","category":"出發前確認","title":"旅遊保險與網路","note":"","due":"","url":"","done":false},{"id":"c-plug","category":"出發前確認","title":"備妥歐規轉接頭，檢查電器是否支援 230V","note":"","due":"","url":"","done":false},{"id":"c-help","category":"出發前確認","title":"抄下各國駐外館處急難電話","note":"","due":"","url":"https://www.boca.gov.tw/","done":false}]};
+const KEY='trip2027-items',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),web=u=>/^https?:\/\//i.test(u);
+const uid=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const parse=j=>{
+  const a=Array.isArray(j)?j:j&&j.items;if(!Array.isArray(a))throw Error('找不到 items 清單');
+  const seen=new Set();
+  return a.map((x,n)=>{
+    if(!x||typeof x.title!=='string'||!x.title.trim())throw Error('第 '+(n+1)+' 筆缺少 title');
+    let id=String(x.id||uid());if(seen.has(id))id=uid();seen.add(id);
+    const s=k=>typeof x[k]==='string'?x[k]:'';
+    return{id,category:s('category').trim()||'未分類',title:x.title.trim(),note:s('note'),due:/^\d{4}-\d{2}-\d{2}$/.test(s('due'))?x.due:'',url:web(s('url'))?x.url:'',done:x.done===true};
+  });
+};
+/* local：start.cmd 開啟，寫本機檔；github：寫 repo；file：直接點開 html，不能寫檔 */
+const MODE=location.protocol==='file:'?'file':['127.0.0.1','localhost'].includes(location.hostname)?'local':'github';
+const LOCAL=MODE==='local';
+const FILE='europe-trip-2027.json',same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+/* base 是上次與 JSON 同步的內容，用來判斷本機改了什麼 */
+let items,base,prev=null,editing=null,hide=false,sha='',busy=false,timer;
+{const s=get(KEY)||{},old=get('trip2027')||{};
+ try{base=parse(s.base||DEF)}catch(e){base=parse(DEF)}
+ try{items=parse(s.items)}catch(e){items=parse(DEF).map(x=>({...x,done:!!old[x.id]}))}}
+const guess=()=>{const m=location.hostname.match(/^([^.]+)\.github\.io$/i);if(!m)return{repo:'',branch:'',path:FILE};
+  const p=location.pathname.split('/').slice(1,-1).map(decodeURIComponent);return{repo:m[1]+'/'+(p.shift()||location.hostname),branch:'',path:[...p,FILE].join('/')}};
+let cfg=LOCAL?{repo:'local',branch:'',path:'europe-trip-2027.local.json',token:'local'}:MODE==='file'?{...guess(),token:''}:{...guess(),token:'',...get('trip2027-github')};
+$('env').textContent={local:'本機版',github:'GitHub 版',file:'預覽，不會寫檔'}[MODE];$('setup').hidden=MODE!=='github';
+const say=t=>$('msg').textContent=t,dirty=()=>!same(items,base),store=()=>put(KEY,{items,base});
+const draw=()=>{
+  const cats=[...new Set(items.map(x=>x.category))];
+  $('lists').innerHTML=cats.map(c=>{const a=items.filter(x=>x.category===c),v=a.filter(x=>!hide||!x.done);
+    return '<div><h3>'+esc(c)+'（完成 '+a.filter(x=>x.done).length+'／'+a.length+'）</h3>'+v.map(x=>{const i=esc(x.id);
+      return '<div class="item'+(x.done?' off':'')+'" data-id="'+i+'"><input type="checkbox" id="k-'+i+'"'+(x.done?' checked':'')+'><div><label for="k-'+i+'">'+esc(x.title)+'</label>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+(x.due?'<p>期限 '+esc(x.due)+'</p>':'')+(x.url?'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">開啟連結</a></p>':'')+'</div><div><button data-act="edit" aria-label="編輯 '+esc(x.title)+'">編輯</button><button data-act="del" aria-label="刪除 '+esc(x.title)+'">刪除</button></div></div>'}).join('')+'</div>'}).join('')||'<p>清單是空的，按「新增項目」開始。</p>';
+  $('cats').innerHTML=cats.map(c=>'<option value="'+esc(c)+'">').join('');$('undo').hidden=!prev;
+};
+const enc=s=>{let o='';for(const c of new TextEncoder().encode(s))o+=String.fromCharCode(c);return btoa(o)};
+const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const api=(c,o={})=>LOCAL?fetch('/api/checklist',{cache:'no-store',...o,headers:{'Content-Type':'application/json'}}):fetch('https://api.github.com/repos/'+c.repo.split('/').map(encodeURIComponent).join('/')+'/contents/'+c.path.split('/').map(encodeURIComponent).join('/')+(!o.method&&c.branch?'?ref='+encodeURIComponent(c.branch):''),{cache:'no-store',...o,headers:{Accept:'application/vnd.github+json',...(c.token?{Authorization:'Bearer '+c.token}:{})}});
+const why=s=>s===401?'Token 無效或已過期':s===403?'權限不足或請求太頻繁':s===404?'找不到檔案，或 Token 沒有這個 repo 的權限':s===409||s===422?'檔案版本衝突或分支不正確':'GitHub 回應 '+s;
+const read=async c=>{const r=await api(c);if(!r.ok)throw Error(why(r.status));const j=await r.json();return{sha:j.sha,items:parse(JSON.parse(dec(j.content)))}};
+/* 本機改過的項目用本機的，其餘用檔案最新的 */
+const merge=(b,l,r)=>{const M=a=>new Map(a.map(x=>[x.id,x])),B=M(b),L=M(l),N=M(r);
+  return[...new Set([...N.keys(),...L.keys()])].map(i=>same(L.get(i),B.get(i))?N.get(i):L.get(i)).filter(Boolean)};
+const take=r=>{const n=merge(base,items,r.items);if(!same(n,items))prev=null;items=n;base=r.items;sha=r.sha||'';store();draw()};
+const NET=LOCAL?'本機服務沒有執行，請重新雙擊 start.cmd':'網路連線失敗',TIP='直接點開 HTML 無法寫入 JSON，請改用 start.cmd 開啟';
+const idle=()=>say(MODE==='file'?TIP:cfg.token?'已連線，每次變更都會自動寫入 '+cfg.path:dirty()?'有變更尚未寫入 JSON，請按「連線設定」。目前只存在這個瀏覽器。':'已讀取 JSON。要讓變更寫回檔案，請先按「連線設定」。');
+const sync=async()=>{
+  if(busy||!cfg.token)return;busy=true;$('retry').hidden=true;let miss=0;
+  try{
+    while(dirty()){
+      if(!sha){take(await read(cfg));continue}
+      const sent=items;say('正在寫入 JSON…');
+      const r=await api(cfg,{method:'PUT',body:JSON.stringify({message:'Update trip checklist',content:enc(JSON.stringify({version:1,trip:DEF.trip,updated:new Date().toISOString(),items:sent},null,2)+'\n'),sha,...(cfg.branch?{branch:cfg.branch}:{})})});
+      if((r.status===409||r.status===422)&&miss++<3){take(await read(cfg));continue}
+      if(!r.ok)throw Error(why(r.status));
+      sha=(await r.json()).content.sha;base=sent;store();
+    }
+    say('已寫入 '+cfg.path+'（'+new Date().toLocaleTimeString('zh-TW')+'）');
+  }catch(e){$('retry').hidden=false;say('尚未寫入 JSON：'+(e instanceof TypeError?NET:e.message)+'。變更先保留在這個瀏覽器。')}
+  finally{busy=false}
+};
+const commit=(next,m)=>{prev=items;items=parse(next);store();draw();
+  if(cfg.token){say(m+'，準備寫入…');clearTimeout(timer);timer=setTimeout(sync,800)}else say(m+'，但尚未寫入 JSON。'+(MODE==='file'?TIP:'請按「連線設定」。'))};
+const start=async()=>{
+  let err;
+  try{if(!cfg.repo)throw Error('尚未連線');take(await read(cfg))}
+  catch(e){err=e;if(!cfg.token)try{const r=await fetch(FILE,{cache:'no-store'});if(!r.ok)throw Error();take({items:parse(await r.json())});err=null}catch(x){}}
+  if(err)return say(MODE==='file'?TIP:cfg.token?'無法讀取 JSON：'+(err instanceof TypeError?NET:err.message)+'。目前顯示這個瀏覽器的紀錄。':'目前顯示內建清單。請按「連線設定」連到 JSON。');
+  idle();if(dirty())sync();
+};
+$('retry').onclick=sync;addEventListener('online',sync);
+addEventListener('beforeunload',e=>{if(cfg.token&&dirty())e.preventDefault()});
+document.addEventListener('visibilitychange',async()=>{if(document.hidden||!cfg.token||busy||dirty())return;busy=true;try{take(await read(cfg))}catch(e){}finally{busy=false}if(dirty())sync()});
+const G=['repo','branch','path','token'];
+$('setup').onclick=()=>{G.forEach(k=>$('g-'+k).value=cfg[k]);$('cmsg').textContent='';$('cdlg').showModal()};
+$('ccancel').onclick=()=>$('cdlg').close();
+$('cut').onclick=()=>{cfg={...cfg,token:''};sha='';try{localStorage.removeItem('trip2027-github')}catch(e){}$('cdlg').close();idle()};
+$('cform').onsubmit=async e=>{e.preventDefault();const c=Object.fromEntries(G.map(k=>[k,$('g-'+k).value.trim()]));c.path=c.path.replace(/^\/+/,'');$('cmsg').textContent='連線中…';
+  try{const r=await read(c);cfg=c;put('trip2027-github',c);take(r);$('cdlg').close();idle();sync()}catch(x){$('cmsg').textContent='連線失敗：'+(x instanceof TypeError?'網路連線失敗':x.message)}};
+const F=['title','category','note','due','url'];
+const form=x=>{editing=x?x.id:null;$('dt').textContent=x?'編輯項目':'新增項目';F.forEach(k=>$('f-'+k).value=x?x[k]:k==='category'?(items[0]?.category||'出發前確認'):'');$('dlg').showModal()};
+$('add').onclick=()=>form();$('cancel').onclick=()=>$('dlg').close();
+$('form').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(F.map(k=>[k,$('f-'+k).value.trim()]));
+  if(!v.title||!v.category)return;
+  if(v.url&&!web(v.url)){$('f-url').setCustomValidity('請輸入 http 或 https 網址');$('f-url').reportValidity();return}
+  if(items.some(x=>x.id===editing))commit(items.map(x=>x.id===editing?{...x,...v}:x),'已更新「'+v.title+'」');else commit([...items,{id:uid(),...v,done:false}],'已新增「'+v.title+'」');$('dlg').close()};
+$('f-url').oninput=e=>e.target.setCustomValidity('');
+$('lists').onclick=e=>{const b=e.target.closest('[data-act]');if(!b)return;const x=items.find(i=>i.id===b.closest('.item').dataset.id);if(b.dataset.act==='edit')form(x);else{commit(items.filter(i=>i!==x),'已刪除「'+x.title+'」，可按「復原上一步」');$('undo').focus()}};
+$('lists').onchange=e=>{const id=e.target.closest('.item').dataset.id,on=e.target.checked;commit(items.map(x=>x.id===id?{...x,done:on}:x),on?'已完成':'已取消完成');document.getElementById('k-'+id)?.focus()};
+$('undo').onclick=()=>{commit(prev,'已復原');prev=null;draw()};
+$('hide').onclick=e=>{hide=!hide;e.target.textContent=hide?'顯示已完成':'隱藏已完成';e.target.setAttribute('aria-pressed',hide);draw()};
+draw();start();
+
+/* 匯率與各國資料 */
+let R={date:'2026-12-24',EUR:35.31,CZK:1.445,HUF:.0964,AED:9.01};
+try{const s=JSON.parse(localStorage.getItem('trip2027-rates'));if(s&&['EUR','CZK','HUF','AED'].every(c=>s[c]>0)&&/^\d{4}-\d\d-\d\d$/.test(s.date)&&s.date>=R.date)R=s}catch(e){}
+const FACT=[['捷克','E 型','克朗 CZK','CZK','158／155'],['奧地利','F 型','歐元 EUR','EUR','133／144'],['匈牙利','F 型','福林 HUF','HUF','107／104'],['斯洛伐克','E 型','歐元 EUR','EUR','158／155'],['阿聯（轉機）','G 型，英式三扁腳','迪拉姆 AED','AED','999／998']];
+const conv=()=>$('twd').textContent='≈ '+Math.round((+$('amt').value||0)*R[$('cur').value]).toLocaleString('zh-TW')+' 台幣';
+const money=()=>{conv();$('rmsg').textContent='市場中間價，日期 '+R.date+'。實際刷卡或換匯會再加手續費。';
+  const L=['國家','電壓','插座','貨幣','參考匯率','警察／救護'];
+  $('facts').innerHTML=FACT.map(f=>[f[0],'230V／50Hz',f[1],f[2],f[3]==='HUF'?'100 福林 ≈ '+(R.HUF*100).toFixed(1)+' 元':'1 '+f[3]+' ≈ '+R[f[3]].toFixed(2)+' 元',f[4]].map((c,i)=>'<td data-l="'+L[i]+'">'+c+'</td>').join('')).map(r=>'<tr>'+r+'</tr>').join('')};
+$('amt').oninput=$('cur').onchange=conv;
+$('rate').onclick=async()=>{$('rmsg').textContent='更新中…';try{const r=await fetch('https://open.er-api.com/v6/latest/TWD'),j=await r.json(),n={date:new Date(j.time_last_update_unix*1000).toISOString().slice(0,10)};
+  for(const c of['EUR','CZK','HUF','AED']){n[c]=1/j.rates[c];if(!(n[c]>0&&isFinite(n[c])))throw Error()}
+  R=n;try{localStorage.setItem('trip2027-rates',JSON.stringify(R))}catch(e){}money()}catch(e){money();$('rmsg').textContent='無法更新，仍使用 '+R.date+' 的匯率。'}};
+money();
+}
+</script>
+</body>
+</html>
