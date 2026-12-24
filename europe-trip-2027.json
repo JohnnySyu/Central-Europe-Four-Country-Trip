@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "trip": "中歐四國 15 天",
+  "items": [
+    {
+      "id": "b-air",
+      "category": "訂購順序",
+      "title": "訂機票",
+      "note": "先看託運行李、改退票規定與轉機時間",
+      "due": "",
+      "url": "https://www.skyscanner.com.tw/transport/d/tpet/2027-03-25/prg/vie/2027-04-07/tpet?adultsv2=2&cabinclass=economy&childrenv2=&ref=home",
+      "done": false
+    },
+    {
+      "id": "b-prg",
+      "category": "訂購順序",
+      "title": "布拉格住宿",
+      "note": "3/26–3/29，共 3 晚",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "b-ischl",
+      "category": "訂購順序",
+      "title": "巴德伊舍住宿",
+      "note": "3/30–3/31，火車站步行 10 分鐘內",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "b-vie",
+      "category": "訂購順序",
+      "title": "維也納住宿",
+      "note": "4/4–4/7，中央車站附近",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "b-rest",
+      "category": "訂購順序",
+      "title": "其餘三地住宿",
+      "note": "庫倫洛夫 3/29–3/30、薩爾斯堡 3/31–4/2、布達佩斯 4/2–4/4",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "b-shuttle",
+      "category": "訂購順序",
+      "title": "3/30 接駁車",
+      "note": "確認能在巴德伊舍下車",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "b-train",
+      "category": "訂購順序",
+      "title": "兩段火車早鳥票",
+      "note": "4/2 薩爾斯堡到布達佩斯、4/4 布達佩斯到維也納",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "b-bus",
+      "category": "訂購順序",
+      "title": "3/29 布拉格到庫倫洛夫巴士",
+      "note": "連假易滿",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "b-tix",
+      "category": "訂購順序",
+      "title": "門票",
+      "note": "匈牙利國會大廈、熊布朗宮",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "c-salt",
+      "category": "出發前確認",
+      "title": "哈修塔特鹽礦與纜車 3/31 是否開放",
+      "note": "",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "c-villa",
+      "category": "出發前確認",
+      "title": "皇帝別墅 3/31 是否開放",
+      "note": "",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "c-ferry",
+      "category": "出發前確認",
+      "title": "哈修塔特末班渡輪時間",
+      "note": "",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "c-vitus",
+      "category": "出發前確認",
+      "title": "聖維特大教堂 3/27 參觀限制",
+      "note": "",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "c-etias",
+      "category": "出發前確認",
+      "title": "ETIAS 是否已上路",
+      "note": "據報導預計 2027 年第二季啟用，日期未定",
+      "due": "",
+      "url": "https://travel-europe.europa.eu/etias",
+      "done": false
+    },
+    {
+      "id": "c-pass",
+      "category": "出發前確認",
+      "title": "護照效期至少 6 個月",
+      "note": "",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "c-air",
+      "category": "出發前確認",
+      "title": "中東航線與領空最新狀況",
+      "note": "",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "c-ins",
+      "category": "出發前確認",
+      "title": "旅遊保險與網路",
+      "note": "",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "c-plug",
+      "category": "出發前確認",
+      "title": "備妥歐規轉接頭，檢查電器是否支援 230V",
+      "note": "",
+      "due": "",
+      "url": "",
+      "done": false
+    },
+    {
+      "id": "c-help",
+      "category": "出發前確認",
+      "title": "抄下各國駐外館處急難電話",
+      "note": "",
+      "due": "",
+      "url": "https://www.boca.gov.tw/",
+      "done": false
+    }
+  ]
+}
