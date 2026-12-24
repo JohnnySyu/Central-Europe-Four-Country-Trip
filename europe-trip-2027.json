@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trip": "中歐四國 15 天",
-  "updated": "2026-12-24T07:39:40.331Z",
+  "updated": "2026-12-24T07:39:41.635Z",
   "items": [
     {
       "id": "b-air",
@@ -37,7 +37,7 @@
       "note": "4/4–4/7，中央車站附近",
       "due": "",
       "url": "",
-      "done": true
+      "done": false
     },
     {
       "id": "b-rest",
