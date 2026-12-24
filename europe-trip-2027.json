@@ -1,6 +1,7 @@
 {
   "version": 1,
   "trip": "中歐四國 15 天",
+  "updated": "2026-12-24T06:57:15.294Z",
   "items": [
     {
       "id": "b-air",
@@ -9,16 +10,16 @@
       "note": "先看託運行李、改退票規定與轉機時間",
       "due": "",
       "url": "https://www.skyscanner.com.tw/transport/d/tpet/2027-03-25/prg/vie/2027-04-07/tpet?adultsv2=2&cabinclass=economy&childrenv2=&ref=home",
-      "done": false
+      "done": true
     },
     {
       "id": "b-prg",
       "category": "訂購順序",
-      "title": "布拉格住宿",
+      "title": "布拉格住宿1111111111111",
       "note": "3/26–3/29，共 3 晚",
       "due": "",
       "url": "",
-      "done": false
+      "done": true
     },
     {
       "id": "b-ischl",
