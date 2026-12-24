@@ -1,7 +1,7 @@
 {
   "version": 1,
   "trip": "中歐四國 15 天",
-  "updated": "2026-12-24T07:34:36.905Z",
+  "updated": "2026-12-24T07:34:38.293Z",
   "items": [
     {
       "id": "b-air",
@@ -19,7 +19,7 @@
       "note": "3/26–3/29，共 3 晚",
       "due": "",
       "url": "",
-      "done": false
+      "done": true
     },
     {
       "id": "b-ischl",
